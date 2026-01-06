@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arctic Brew - Premium Cold Brew Coffee</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c1810;
+            --accent: #8b6f47;
+            --light: #f5f3f0;
+            --white: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--primary);
+            background: var(--light);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1.5rem 5%;
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-right: auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 300;
+            color: var(--primary);
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            background: var(--white);
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 2rem 1rem 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Story Page */
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .story-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Products Page */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Admin Styles */
+        .admin-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .admin-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--white);
+            color: var(--primary);
+            padding: 1rem 2rem;
+            border: 2px solid var(--light);
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent);
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        .admin-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .admin-section h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--light);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .btn {
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+        }
+
+        .btn-danger {
+            background: #c74444;
+        }
+
+        .btn-danger:hover {
+            background: #a03636;
+        }
+
+        .btn-secondary {
+            background: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #444;
+        }
+
+        .image-preview {
+            width: 100%;
+            max-width: 300px;
+            margin-top: 1rem;
+            border-radius: 5px;
+        }
+
+        .content-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .content-item {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .content-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .content-item p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .content-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .content-actions button {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .admin-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .admin-gallery-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .admin-gallery-item img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .admin-gallery-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .admin-gallery-item p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .admin-actions button {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .story-content {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 5%;
+            }
+
+            .admin-tabs {
+                flex-direction: column;
+            }
+        }
+
+        .current-page {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li class="logo">Arctic Brew</li>
+            <li><a href="#home" class="nav-link" data-page="home">Home</a></li>
+            <li><a href="#story" class="nav-link" data-page="story">Our Story</a></li>
+            <li><a href="#products" class="nav-link" data-page="products">Products</a></li>
+            <li><a href="#admin" class="nav-link" data-page="admin">Admin</a></li>
+        </ul>
+    </nav>
+
+    <div id="app-content"></div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Content</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        // Storage Management System
+        class StorageManager {
+            async saveContent(key, data) {
+                try {
+                    await window.storage.set(key, JSON.stringify(data));
+                    return true;
+                } catch (error) {
+                    console.error('Error saving content:', error);
+                    return false;
+                }
+            }
+
+            async getContent(key, defaultValue = null) {
+                try {
+                    const result = await window.storage.get(key);
+                    return result ? JSON.parse(result.value) : defaultValue;
+                } catch (error) {
+                    return defaultValue;
+                }
+            }
+
+            async saveImage(category, imageData) {
+                try {
+                    const images = await this.getImages(category);
+                    images.push(imageData);
+                    await window.storage.set(`images_${category}`, JSON.stringify(images));
+                    return true;
+                } catch (error) {
+                    console.error('Error saving image:', error);
+                    return false;
+                }
+            }
+
+            async getImages(category) {
+                try {
+                    const result = await window.storage.get(`images_${category}`);
+                    return result ? JSON.parse(result.value) : [];
+                } catch (error) {
+                    return [];
+                }
+            }
+
+            async deleteImage(category, id) {
+                try {
+                    const images = await this.getImages(category);
+                    const filtered = images.filter(img => img.id !== id);
+                    await window.storage.set(`images_${category}`, JSON.stringify(filtered));
+                    return true;
+                } catch (error) {
+                    console.error('Error deleting image:', error);
+                    return false;
+                }
+            }
+
+            async updateImage(category, id, updatedData) {
+                try {
+                    const images = await this.getImages(category);
+                    const index = images.findIndex(img => img.id === id);
+                    if (index !== -1) {
+                        images[index] = { ...images[index], ...updatedData };
+                        await window.storage.set(`images_${category}`, JSON.stringify(images));
+                        return true;
+                    }
+                    return false;
+                } catch (error) {
+                    console.error('Error updating image:', error);
+                    return false;
+                }
+            }
+        }
+
+        const storage = new StorageManager();
+
+        // Default content
+        const defaultContent = {
+            hero: {
+                title: 'Arctic Brew',
+                subtitle: 'Premium Cold Brew Coffee, Crafted to Perfection'
+            },
+            about: {
+                title: 'What is Cold Brew?',
+                content: 'Cold brew coffee is made by steeping coarsely ground coffee beans in cold water for 12-24 hours. This slow extraction process creates a smooth, naturally sweet coffee with lower acidity and a rich, complex flavor profile that\'s perfect for any time of day.'
+            },
+            features: [
+                {
+                    id: 'f1',
+                    title: 'Slow Extraction',
+                    description: 'Our 18-hour cold brewing process brings out the finest flavors while eliminating bitterness.'
+                },
+                {
+                    id: 'f2',
+                    title: 'Low Acidity',
+                    description: '67% less acidic than hot brewed coffee, making it easier on your stomach and teeth.'
+                },
+                {
+                    id: 'f3',
+                    title: 'Specialty Beans',
+                    description: 'We source only the finest single-origin beans from sustainable farms around the world.'
+                }
+            ],
+            gallery: {
+                title: 'Our Coffee Gallery'
+            },
+            story: {
+                title: 'Our Story',
+                section1Title: 'The Beginning',
+                section1Content: 'Arctic Brew was born from a simple idea: coffee should be an experience, not just a beverage. In 2020, our founder discovered the art of cold brewing during a trip to Scandinavia, where the slow pace of life inspired a new approach to coffee.\n\nWe believe in taking our time—18 hours to be exact. This patient process extracts only the best flavors, creating a smooth, naturally sweet coffee that showcases the true character of our carefully selected beans.',
+                section2Title: 'Our Philosophy',
+                section2Content: 'Quality over quantity. Craft over convenience. We partner with small-scale farmers who share our commitment to sustainable, ethical coffee production. Every bean is hand-selected, every batch is carefully monitored, and every bottle is a testament to the art of patient brewing.\n\nFrom farm to bottle, we control every step of the process to ensure that when you taste Arctic Brew, you\'re experiencing coffee the way it was meant to be—pure, smooth, and full of character.'
+            },
+            products: {
+                title: 'Our Signature Coffees'
+            }
+        };
+
+        // Modal functions
+        function openModal() {
+            document.getElementById('edit-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('edit-modal').classList.remove('active');
+        }
+
+        // Router System
+        class Router {
+            constructor() {
+                this.currentPage = 'home';
+                this.currentAdminTab = 'home';
+                this.initNavigation();
+            }
+
+            initNavigation() {
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const page = e.target.dataset.page;
+                        this.navigate(page);
+                    });
+                });
+
+                const hash = window.location.hash.slice(1) || 'home';
+                this.navigate(hash);
+            }
+
+            navigate(page) {
+                this.currentPage = page;
+                window.location.hash = page;
+                
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    if (link.dataset.page === page) {
+                        link.classList.add('current-page');
+                    } else {
+                        link.classList.remove('current-page');
+                    }
+                });
+
+                this.render();
+            }
+
+            async render() {
+                const content = document.getElementById('app-content');
+                content.innerHTML = '<div class="loading">Loading...</div>';
+
+                switch(this.currentPage) {
+                    case 'home':
+                        await this.renderHome(content);
+                        break;
+                    case 'story':
+                        await this.renderStory(content);
+                        break;
+                    case 'products':
+                        await this.renderProducts(content);
+                        break;
+                    case 'admin':
+                        await this.renderAdmin(content);
+                        break;
+                }
+            }
+
+            async renderHome(content) {
+                const heroContent = await storage.getContent('hero', defaultContent.hero);
+                const aboutContent = await storage.getContent('about', defaultContent.about);
+                const features = await storage.getContent('features', defaultContent.features);
+                const galleryContent = await storage.getContent('gallery', defaultContent.gallery);
+                const galleryImages = await storage.getImages('gallery');
+                
+                content.innerHTML = `
+                    <div class="hero">
+                        <div class="hero-content">
+                            <h1>${heroContent.title}</h1>
+                            <p>${heroContent.subtitle}</p>
+                        </div>
+                    </div>
+
+                    <section class="about">
+                        <h2>${aboutContent.title}</h2>
+                        <div class="about-content">
+                            <p>${aboutContent.content}</p>
+                        </div>
+
+                        <div class="features">
+                            ${features.map(f => `
+                                <div class="feature-card">
+                                    <h3>${f.title}</h3>
+                                    <p>${f.description}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <section class="gallery">
+                        <h2>${galleryContent.title}</h2>
+                        <div class="gallery-grid" id="gallery-container">
+                            ${galleryImages.length > 0 ? 
+                                galleryImages.map(img => `
+                                    <div class="gallery-item">
+                                        <img src="${img.url}" alt="${img.title}">
+                                        <div class="gallery-caption">
+                                            <h3>${img.title}</h3>
+                                            <p>${img.description}</p>
+                                        </div>
+                                    </div>
+                                `).join('') :
+                                '<p style="text-align: center; grid-column: 1/-1; padding: 3rem;">No gallery images yet. Add some from the Admin panel!</p>'
+                            }
+                        </div>
+                    </section>
+                `;
+            }
+
+            async renderStory(content) {
+                const storyContent = await storage.getContent('story', defaultContent.story);
+                const storyImages = await storage.getImages('story');
+                
+                content.innerHTML = `
+                    <section>
+                        <h2>${storyContent.title}</h2>
+                        <div class="story-content">
+                            <div class="story-text">
+                                <h3>${storyContent.section1Title}</h3>
+                                <p>${storyContent.section1Content.split('\n').join('</p><p>')}</p>
+                            </div>
+                            <div class="story-image">
+                                ${storyImages.length > 0 ? 
+                                    `<img src="${storyImages[0].url}" alt="${storyImages[0].title}">` :
+                                    '<div style="background: var(--accent); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; color: white;"><p>Add story images from Admin</p></div>'
+                                }
+                            </div>
+                        </div>
+
+                        <div class="story-content" style="flex-direction: row-reverse;">
+                            <div class="story-text">
+                                <h3>${storyContent.section2Title}</h3>
+                                <p>${storyContent.section2Content.split('\n').join('</p><p>')}</p>
+                            </div>
+                            <div class="story-image">
+                                ${storyImages.length > 1 ? 
+                                    `<img src="${storyImages[1].url}" alt="${storyImages[1].title}">` :
+                                    '<div style="background: var(--primary); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; color: white;"><p>Add more story images</p></div>'
+                                }
+                            </div>
+                        </div>
+                    </section>
+                `;
+            }
+
+            async renderProducts(content) {
+                const productsContent = await storage.getContent('products', defaultContent.products);
+                const productImages = await storage.getImages('products');
+                
+                content.innerHTML = `
+                    <section>
+                        <h2>${productsContent.title}</h2>
+                        <div class="product-grid">
+                            ${productImages.length > 0 ?
+                                productImages.map(product => `
+                                    <div class="product-card">
+                                        <div class="product-image">
+                                            <img src="${product.url}" alt="${product.title}">
+                                        </div>
+                                        <div class="product-info">
+                                            <h3>${product.title}</h3>
+                                            <p>${product.description}</p>
+                                        </div>
+                                    </div>
+                                `).join('') :
+                                '<p style="text-align: center; grid-column: 1/-1; padding: 3rem;">No products yet. Add your signature coffees from the Admin panel!</p>'
+                            }
+                        </div>
+                    </section>
+                `;
+            }
+
+            async renderAdmin(content) {
+                content.innerHTML = `
+                    <div class="admin-container">
+                        <div class="admin-header">
+                            <h1>🎨 Admin Dashboard</h1>
+                            <p>จัดการเนื้อหาและรูปภาพทุกหน้าได้ที่นี่</p>
+                        </div>
+
+                        <div class="admin-tabs">
+                            <button class="tab-btn active" data-tab="home" onclick="router.switchAdminTab('home')">🏠 หน้าแรก</button>
+                            <button class="tab-btn" data-tab="story" onclick="router.switchAdminTab('story')">📖 Story</button>
+                            <button class="tab-btn" data-tab="products" onclick="router.switchAdminTab('products')">☕ Products</button>
+                            <button class="tab-btn" data-tab="images" onclick="router.switchAdminTab('images')">🖼️ รูปภาพ</button>
+                        </div>
+
+                        <div id="admin-content"></div>
+                    </div>
+                `;
+
+                this.renderAdminTab();
+            }
+
+            switchAdminTab(tab) {
+                this.currentAdminTab = tab;
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.tab === tab);
+                });
+                this.renderAdminTab();
+            }
+
+            async renderAdminTab() {
+                const adminContent = document.getElementById('admin-content');
+                
+                switch(this.currentAdminTab) {
+                    case 'home':
+                        await this.renderHomeAdmin(adminContent);
+                        break;
+                    case 'story':
+                        await this.renderStoryAdmin(adminContent);
+                        break;
+                    case 'products':
+                        await this.renderProductsAdmin(adminContent);
+                        break;
+                    case 'images':
+                        await this.renderImagesAdmin(adminContent);
+                        break;
+                }
+            }
+
+            async renderHomeAdmin(container) {
+                const heroContent = await storage.getContent('hero', defaultContent.hero);
+                const aboutContent = await storage.getContent('about', defaultContent.about);
+                const features = await storage.getContent('features', defaultContent.features);
+                const galleryContent = await storage.getContent('gallery', defaultContent.gallery);
+
+                container.innerHTML = `
+                    <div class="admin-section">
+                        <h3>🎯 Hero Section (ส่วนบนสุด)</h3>
+                        <div class="content-list">
+                            <div class="content-item">
+                                <h4>ชื่อแบรนด์: ${heroContent.title}</h4>
+                                <p>คำโฆษณา: ${heroContent.subtitle}</p>
+                                <div class="content-actions">
+                                    <button class="btn" onclick="router.editHero()">✏️ แก้ไข</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-section">
+                        <h3>ℹ️ About Section (เกี่ยวกับกาแฟ)</h3>
+                        <div class="content-list">
+                            <div class="content-item">
+                                <h4>${aboutContent.title}</h4>
+                                <p>${aboutContent.content.substring(0, 150)}...</p>
+                                <div class="content-actions">
+                                    <button class="btn" onclick="router.editAbout()">✏️ แก้ไข</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-section">
+                        <h3>⭐ Features (จุดเด่น 3 ข้อ)</h3>
+                        <div class="content-list">
+                            ${features.map(f => `
+                                <div class="content-item">
+                                    <h4>${f.title}</h4>
+                                    <p>${f.description}</p>
+                                    <div class="content-actions">
+                                        <button class="btn" onclick="router.editFeature('${f.id}')">✏️ แก้ไข</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="admin-section">
+                        <h3>🖼️ Gallery Section</h3>
+                        <div class="content-list">
+                            <div class="content-item">
+                                <h4>หัวข้อ: ${galleryContent.title}</h4>
+                                <div class="content-actions">
+                                    <button class="btn" onclick="router.editGalleryTitle()">✏️ แก้ไขหัวข้อ</button>
+                                </div>
+                            </div>
+                        </div>
+                        <p style="margin-top: 1rem; color: #666;">* จัดการรูปภาพที่แท็บ "รูปภาพ"</p>
+                    </div>
+                `;
+            }
+
+            async renderStoryAdmin(container) {
+                const storyContent = await storage.getContent('story', defaultContent.story);
+
+                container.innerHTML = `
+                    <div class="info-box">
+                        <strong>💡 คำแนะนำ:</strong> คุณสามารถแก้ไขเนื้อหาทุกส่วนในหน้า Story ได้ที่นี่
+                    </div>
+
+                    <div class="admin-section">
+                        <h3>📖 หัวข้อหลัก</h3>
+                        <div class="content-list">
+                            <div class="content-item">
+                                <h4>${storyContent.title}</h4>
+                                <div class="content-actions">
+                                    <button class="btn" onclick="router.editStoryTitle()">✏️ แก้ไข</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-section">
+                        <h3>📝 Section 1: เรื่องราวของเรา</h3>
+                        <div class="content-list">
+                            <div class="content-item">
+                                <h4>${storyContent.section1Title}</h4>
+                                <p>${storyContent.section1Content.substring(0, 150)}...</p>
+                                <div class="content-actions">
+                                    <button class="btn" onclick="router.editStorySection1()">✏️ แก้ไข</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-section">
+                        <h3>💭 Section 2: ปรัชญาของเรา</h3>
+                        <div class="content-list">
+                            <div class="content-item">
+                                <h4>${storyContent.section2Title}</h4>
+                                <p>${storyContent.section2Content.substring(0, 150)}...</p>
+                                <div class="content-actions">
+                                    <button class="btn" onclick="router.editStorySection2()">✏️ แก้ไข</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p style="color: #666; margin-top: 1rem;">* จัดการรูปภาพ Story ที่แท็บ "รูปภาพ"</p>
+                `;
+            }
+
+            async renderProductsAdmin(container) {
+                const productsContent = await storage.getContent('products', defaultContent.products);
+
+                container.innerHTML = `
+                    <div class="info-box">
+                        <strong>💡 คำแนะนำ:</strong> แก้ไขหัวข้อหน้า Products และจัดการรูปภาพผลิตภัณฑ์
+                    </div>
+
+                    <div class="admin-section">
+                        <h3>☕ หัวข้อหน้า Products</h3>
+                        <div class="content-list">
+                            <div class="content-item">
+                                <h4>${productsContent.title}</h4>
+                                <div class="content-actions">
+                                    <button class="btn" onclick="router.editProductsTitle()">✏️ แก้ไข</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p style="color: #666; margin-top: 1rem;">* เพิ่ม/ลบ รูปภาพผลิตภัณฑ์ที่แท็บ "รูปภาพ" → Products</p>
+                `;
+            }
+
+            async renderImagesAdmin(container) {
+                const galleryImages = await storage.getImages('gallery');
+                const storyImages = await storage.getImages('story');
+                const productImages = await storage.getImages('products');
+
+                container.innerHTML = `
+                    <div class="admin-section">
+                        <h3>📤 อัพโหลดรูปภาพใหม่</h3>
+                        <form id="upload-form">
+                            <div class="form-group">
+                                <label>เลือกหมวดหมู่</label>
+                                <select id="category" required>
+                                    <option value="gallery">Gallery (หน้าแรก)</option>
+                                    <option value="story">Story (เรื่องราว)</option>
+                                    <option value="products">Products (ผลิตภัณฑ์)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>ชื่อรูป</label>
+                                <input type="text" id="title" required placeholder="เช่น Ethiopian Single Origin">
+                            </div>
+                            <div class="form-group">
+                                <label>คำอธิบาย</label>
+                                <textarea id="description" rows="3" required placeholder="เช่น กลิ่นช็อกโกแลตเข้มข้น พร้อมความหอมของดอกไม้"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>เลือกไฟล์รูป</label>
+                                <input type="file" id="image-file" accept="image/*" required>
+                                <img id="preview" class="image-preview" style="display: none;">
+                            </div>
+                            <button type="submit" class="btn">📤 อัพโหลด</button>
+                        </form>
+                    </div>
+
+                    <div class="admin-section">
+                        <h3>🖼️ Gallery Images (หน้าแรก)</h3>
+                        <div class="admin-gallery" id="gallery-admin">
+                            ${galleryImages.length > 0 ? galleryImages.map(img => `
+                                <div class="admin-gallery-item">
+                                    <img src="${img.url}" alt="${img.title}">
+                                    <h4>${img.title}</h4>
+                                    <p>${img.description}</p>
+                                    <div class="admin-actions">
+                                        <button class="btn btn-secondary" onclick="router.editImage('gallery', '${img.id}')">✏️</button>
+                                        <button class="btn btn-danger" onclick="router.deleteImage('gallery', '${img.id}')">🗑️</button>
+                                    </div>
+                                </div>
+                            `).join('') : '<p>ยังไม่มีรูปภาพ</p>'}
+                        </div>
+                    </div>
+
+                    <div class="admin-section">
+                        <h3>📖 Story Images</h3>
+                        <div class="admin-gallery" id="story-admin">
+                            ${storyImages.length > 0 ? storyImages.map(img => `
+                                <div class="admin-gallery-item">
+                                    <img src="${img.url}" alt="${img.title}">
+                                    <h4>${img.title}</h4>
+                                    <p>${img.description}</p>
+                                    <div class="admin-actions">
+                                        <button class="btn btn-secondary" onclick="router.editImage('story', '${img.id}')">✏️</button>
+                                        <button class="btn btn-danger" onclick="router.deleteImage('story', '${img.id}')">🗑️</button>
+                                    </div>
+                                </div>
+                            `).join('') : '<p>ยังไม่มีรูปภาพ</p>'}
+                        </div>
+                    </div>
+
+                    <div class="admin-section">
+                        <h3>☕ Product Images</h3>
+                        <div class="admin-gallery" id="products-admin">
+                            ${productImages.length > 0 ? productImages.map(img => `
+                                <div class="admin-gallery-item">
+                                    <img src="${img.url}" alt="${img.title}">
+                                    <h4>${img.title}</h4>
+                                    <p>${img.description}</p>
+                                    <div class="admin-actions">
+                                        <button class="btn btn-secondary" onclick="router.editImage('products', '${img.id}')">✏️</button>
+                                        <button class="btn btn-danger" onclick="router.deleteImage('products', '${img.id}')">🗑️</button>
+                                    </div>
+                                </div>
+                            `).join('') : '<p>ยังไม่มีรูปภาพ</p>'}
+                        </div>
+                    </div>
+                `;
+
+                this.setupImageUpload();
+            }
+
+            setupImageUpload() {
+                const fileInput = document.getElementById('image-file');
+                const preview = document.getElementById('preview');
+                
+                fileInput.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            preview.src = e.target.result;
+                            preview.style.display = 'block';
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+
+                const form = document.getElementById('upload-form');
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    const category = document.getElementById('category').value;
+                    const title = document.getElementById('title').value;
+                    const description = document.getElementById('description').value;
+                    const file = document.getElementById('image-file').files[0];
+
+                    if (!file) return;
+
+                    const reader = new FileReader();
+                    reader.onload = async (e) => {
+                        const imageData = {
+                            id: Date.now().toString(),
+                            title,
+                            description,
+                            url: e.target.result,
+                            category,
+                            uploadedAt: new Date().toISOString()
+                        };
+
+                        const success = await storage.saveImage(category, imageData);
+                        
+                        if (success) {
+                            alert('อัพโหลดรูปภาพสำเร็จ! ✅');
+                            form.reset();
+                            preview.style.display = 'none';
+                            this.renderAdminTab();
+                        } else {
+                            alert('เกิดข้อผิดพลาด กรุณาลองใหม่');
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            // Edit Functions
+            async editHero() {
+                const heroContent = await storage.getContent('hero', defaultContent.hero);
+                const modalBody = document.getElementById('modal-body');
+                
+                modalBody.innerHTML = `
+                    <form id="edit-form">
+                        <div class="form-group">
+                            <label>ชื่อแบรนด์</label>
+                            <input type="text" id="edit-title" value="${heroContent.title}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>คำโฆษณา (Subtitle)</label>
+                            <input type="text" id="edit-subtitle" value="${heroContent.subtitle}" required>
+                        </div>
+                        <button type="submit" class="btn">💾 บันทึก</button>
+                    </form>
+                `;
+
+                openModal();
+
+                document.getElementById('edit-form').onsubmit = async (e) => {
+                    e.preventDefault();
+                    const newData = {
+                        title: document.getElementById('edit-title').value,
+                        subtitle: document.getElementById('edit-subtitle').value
+                    };
+                    await storage.saveContent('hero', newData);
+                    alert('บันทึกสำเร็จ! ✅');
+                    closeModal();
+                    this.render();
+                };
+            }
+
+            async editAbout() {
+                const aboutContent = await storage.getContent('about', defaultContent.about);
+                const modalBody = document.getElementById('modal-body');
+                
+                modalBody.innerHTML = `
+                    <form id="edit-form">
+                        <div class="form-group">
+                            <label>หัวข้อ</label>
+                            <input type="text" id="edit-title" value="${aboutContent.title}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>เนื้อหา</label>
+                            <textarea id="edit-content" rows="6" required>${aboutContent.content}</textarea>
+                        </div>
+                        <button type="submit" class="btn">💾 บันทึก</button>
+                    </form>
+                `;
+
+                openModal();
+
+                document.getElementById('edit-form').onsubmit = async (e) => {
+                    e.preventDefault();
+                    const newData = {
+                        title: document.getElementById('edit-title').value,
+                        content: document.getElementById('edit-content').value
+                    };
+                    await storage.saveContent('about', newData);
+                    alert('บันทึกสำเร็จ! ✅');
+                    closeModal();
+                    this.render();
+                };
+            }
+
+            async editFeature(featureId) {
+                const features = await storage.getContent('features', defaultContent.features);
+                const feature = features.find(f => f.id === featureId);
+                const modalBody = document.getElementById('modal-body');
+                
+                modalBody.innerHTML = `
+                    <form id="edit-form">
+                        <div class="form-group">
+                            <label>หัวข้อจุดเด่น</label>
+                            <input type="text" id="edit-title" value="${feature.title}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>คำอธิบาย</label>
+                            <textarea id="edit-description" rows="4" required>${feature.description}</textarea>
+                        </div>
+                        <button type="submit" class="btn">💾 บันทึก</button>
+                    </form>
+                `;
+
+                openModal();
+
+                document.getElementById('edit-form').onsubmit = async (e) => {
+                    e.preventDefault();
+                    const updatedFeatures = features.map(f => {
+                        if (f.id === featureId) {
+                            return {
+                                ...f,
+                                title: document.getElementById('edit-title').value,
+                                description: document.getElementById('edit-description').value
+                            };
+                        }
+                        return f;
+                    });
+                    await storage.saveContent('features', updatedFeatures);
+                    alert('บันทึกสำเร็จ! ✅');
+                    closeModal();
+                    this.renderAdminTab();
+                };
+            }
+
+            async editGalleryTitle() {
+                const galleryContent = await storage.getContent('gallery', defaultContent.gallery);
+                const modalBody = document.getElementById('modal-body');
+                
+                modalBody.innerHTML = `
+                    <form id="edit-form">
+                        <div class="form-group">
+                            <label>หัวข้อ Gallery</label>
+                            <input type="text" id="edit-title" value="${galleryContent.title}" required>
+                        </div>
+                        <button type="submit" class="btn">💾 บันทึก</button>
+                    </form>
+                `;
+
+                openModal();
+
+                document.getElementById('edit-form').onsubmit = async (e) => {
+                    e.preventDefault();
+                    const newData = {
+                        title: document.getElementById('edit-title').value
+                    };
+                    await storage.saveContent('gallery', newData);
+                    alert('บันทึกสำเร็จ! ✅');
+                    closeModal();
+                    this.render();
+                };
+            }
+
+            async editStoryTitle() {
+                const storyContent = await storage.getContent('story', defaultContent.story);
+                const modalBody = document.getElementById('modal-body');
+                
+                modalBody.innerHTML = `
+                    <form id="edit-form">
+                        <div class="form-group">
+                            <label>หัวข้อหลัก Story</label>
+                            <input type="text" id="edit-title" value="${storyContent.title}" required>
+                        </div>
+                        <button type="submit" class="btn">💾 บันทึก</button>
+                    </form>
+                `;
+
+                openModal();
+
+                document.getElementById('edit-form').onsubmit = async (e) => {
+                    e.preventDefault();
+                    const newData = { ...storyContent, title: document.getElementById('edit-title').value };
+                    await storage.saveContent('story', newData);
+                    alert('บันทึกสำเร็จ! ✅');
+                    closeModal();
+                    this.render();
+                };
+            }
+
+            async editStorySection1() {
+                const storyContent = await storage.getContent('story', defaultContent.story);
+                const modalBody = document.getElementById('modal-body');
+                
+                modalBody.innerHTML = `
+                    <form id="edit-form">
+                        <div class="form-group">
+                            <label>หัวข้อ Section 1</label>
+                            <input type="text" id="edit-title" value="${storyContent.section1Title}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>เนื้อหา</label>
+                            <textarea id="edit-content" rows="8" required>${storyContent.section1Content}</textarea>
+                        </div>
+                        <button type="submit" class="btn">💾 บันทึก</button>
+                    </form>
+                `;
+
+                openModal();
+
+                document.getElementById('edit-form').onsubmit = async (e) => {
+                    e.preventDefault();
+                    const newData = {
+                        ...storyContent,
+                        section1Title: document.getElementById('edit-title').value,
+                        section1Content: document.getElementById('edit-content').value
+                    };
+                    await storage.saveContent('story', newData);
+                    alert('บันทึกสำเร็จ! ✅');
+                    closeModal();
+                    this.render();
+                };
+            }
+
+            async editStorySection2() {
+                const storyContent = await storage.getContent('story', defaultContent.story);
+                const modalBody = document.getElementById('modal-body');
+                
+                modalBody.innerHTML = `
+                    <form id="edit-form">
+                        <div class="form-group">
+                            <label>หัวข้อ Section 2</label>
+                            <input type="text" id="edit-title" value="${storyContent.section2Title}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>เนื้อหา</label>
+                            <textarea id="edit-content" rows="8" required>${storyContent.section2Content}</textarea>
+                        </div>
+                        <button type="submit" class="btn">💾 บันทึก</button>
+                    </form>
+                `;
+
+                openModal();
+
+                document.getElementById('edit-form').onsubmit = async (e) => {
+                    e.preventDefault();
+                    const newData = {
+                        ...storyContent,
+                        section2Title: document.getElementById('edit-title').value,
+                        section2Content: document.getElementById('edit-content').value
+                    };
+                    await storage.saveContent('story', newData);
+                    alert('บันทึกสำเร็จ! ✅');
+                    closeModal();
+                    this.render();
+                };
+            }
+
+            async editProductsTitle() {
+                const productsContent = await storage.getContent('products', defaultContent.products);
+                const modalBody = document.getElementById('modal-body');
+                
+                modalBody.innerHTML = `
+                    <form id="edit-form">
+                        <div class="form-group">
+                            <label>หัวข้อหน้า Products</label>
+                            <input type="text" id="edit-title" value="${productsContent.title}" required>
+                        </div>
+                        <button type="submit" class="btn">💾 บันทึก</button>
+                    </form>
+                `;
+
+                openModal();
+
+                document.getElementById('edit-form').onsubmit = async (e) => {
+                    e.preventDefault();
+                    const newData = {
+                        title: document.getElementById('edit-title').value
+                    };
+                    await storage.saveContent('products', newData);
+                    alert('บันทึกสำเร็จ! ✅');
+                    closeModal();
+                    this.render();
+                };
+            }
+
+            async editImage(category, imageId) {
+                const images = await storage.getImages(category);
+                const image = images.find(img => img.id === imageId);
+                const modalBody = document.getElementById('modal-body');
+                
+                modalBody.innerHTML = `
+                    <form id="edit-form">
+                        <img src="${image.url}" style="width: 100%; border-radius: 10px; margin-bottom: 1rem;">
+                        <div class="form-group">
+                            <label>ชื่อรูป</label>
+                            <input type="text" id="edit-title" value="${image.title}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>คำอธิบาย</label>
+                            <textarea id="edit-description" rows="4" required>${image.description}</textarea>
+                        </div>
+                        <button type="submit" class="btn">💾 บันทึก</button>
+                    </form>
+                `;
+
+                openModal();
+
+                document.getElementById('edit-form').onsubmit = async (e) => {
+                    e.preventDefault();
+                    const updatedData = {
+                        title: document.getElementById('edit-title').value,
+                        description: document.getElementById('edit-description').value
+                    };
+                    await storage.updateImage(category, imageId, updatedData);
+                    alert('บันทึกสำเร็จ! ✅');
+                    closeModal();
+                    this.renderAdminTab();
+                };
+            }
+
+            async deleteImage(category, id) {
+                if (confirm('คุณแน่ใจหรือไม่ที่จะลบรูปภาพนี้?')) {
+                    const success = await storage.deleteImage(category, id);
+                    if (success) {
+                        alert('ลบรูปภาพสำเร็จ! ✅');
+                        this.renderAdminTab();
+                    } else {
+                        alert('เกิดข้อผิดพลาด');
+                    }
+                }
+            }
+        }
+
+        // Initialize the app
+        const router = new Router();
+    </script>
+</body>
+</html>
